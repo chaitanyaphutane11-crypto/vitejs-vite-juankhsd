@@ -1,0 +1,26 @@
+{
+  "name": "vite-react-assemblyscript-wasm",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run asbuild && tsc && vite build",
+    "preview": "vite preview",
+    "asbuild:debug": "node node_modules/assemblyscript/bin/asc assembly/index.ts -o src/wasm/debug.wasm --debug",
+    "asbuild:release": "node node_modules/assemblyscript/bin/asc assembly/index.ts -o src/wasm/release.wasm --optimize --exportRuntime",
+    "asbuild": "npm run asbuild:debug && npm run asbuild:release"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "assemblyscript": "^0.27.29",
+    "typescript": "^5.2.2",
+    "vite": "^5.3.1"
+  }
+}
